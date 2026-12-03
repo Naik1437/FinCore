@@ -26,7 +26,8 @@ DB_POOL_MAX=2 node apps/api/dist/worker.js & pids+=($!)
 for uri in http://127.0.0.1:8000/health/ready http://127.0.0.1:4000/health/ready http://127.0.0.1:3000/; do
   ready=false
   for i in $(seq 1 90); do
-    if curl -fsS --max-time 5 "$uri" >/dev/null; then ready=true; break; fi
+    for pid in "${pids[@]}"; do kill -0 "$pid" 2>/dev/null || { echo "A required service stopped during startup"; exit 1; }; done
+    if curl -fs --max-time 5 "$uri" >/dev/null; then ready=true; break; fi
     sleep 1
   done
   [[ "$ready" == true ]] || exit 1
