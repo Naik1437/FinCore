@@ -1,6 +1,14 @@
 # FinCore - Digital Wallet, Ledger & Payment Processing Platform
 
-A production-ready, modular fintech platform built with modern technologies for digital wallet management, ledger accounting, and payment processing.
+FinCore is an educational digital-wallet, ledger and payment-processing platform with role-aware access, transaction integrity controls and Python financial analytics. Use synthetic accounts and sandbox data only; no real funds are handled.
+
+## Evaluator verification — 3 December 2026
+
+- **Verified baseline:** [GitHub Actions run 45974020078](https://github.com/Naik1437/FinCore/actions/runs/45974020078) passed on commit `2e44cd1`.
+- **Current checks:** [GitHub Actions](https://github.com/Naik1437/FinCore/actions).
+- The baseline passed financial integrity/concurrency tests, Python analytics, migrations, TypeScript checks, dependency/secret scans and container builds/security scans.
+- The staging and production jobs exercise dispatch/reconciliation/rollback simulation. A live production application, real payment provider settlement and independent release approval are not established by this evidence.
+- The 15-item checklist below is a foundation inventory, not a claim that every assessment subrequirement has been accepted.
 
 ## Architecture Overview
 
@@ -148,6 +156,8 @@ curl http://localhost:8000/health/live
 
 ### Backend API (Port 4000)
 
+The current auth router also provides `/api/auth/register`, `/api/auth/login`, `/api/auth/mfa/setup`, `/api/auth/mfa/verify`, `/api/auth/refresh`, `/api/auth/logout` and `/api/auth/me`. The table below is a core-route overview; consult the API implementation and generated contract for current request/response details.
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/health` | Full health check |
@@ -266,6 +276,8 @@ npm run test:analytics
 
 ## Deployment
 
+The commands below run a production-like local Docker configuration. They do not prove public hosting or a production release.
+
 The Compose API runs in production mode. Supply distinct random values of at least
 32 characters for `JWT_SECRET`, `JWT_REFRESH_SECRET`, `WEBHOOK_SECRET`, and
 `ANALYTICS_SERVICE_TOKEN`. Restarting with new signing keys requires signing in
@@ -302,7 +314,7 @@ Helm charts and Kustomize manifests are planned for future releases.
 ## Security Considerations
 
 - All secrets managed via environment variables
-- JWT-based authentication (to be implemented)
+- JWT-based authentication, role-aware registration/login, MFA setup/challenge/verification, refresh, logout and authenticated account lookup (see the current `/api/auth` router)
 - Rate limiting on API endpoints
 - Helmet.js for HTTP security headers
 - CORS configured per environment
@@ -332,7 +344,7 @@ Proprietary - FinCore Platform
 
 ## Assessment Requirements Checklist
 
-This foundation maps to the following FinCore assessment requirements:
+This is the original foundation checklist, retained for traceability. The current role-aware implementation and GitHub Actions evidence supersede its early-stage description; full assessment acceptance remains with the evaluator.
 
 - [x] **REQ-01**: Monorepo structure with frontend, backend, analytics services
 - [x] **REQ-02**: TypeScript throughout (frontend, backend, shared types)
