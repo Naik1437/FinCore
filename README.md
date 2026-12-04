@@ -10,6 +10,13 @@ FinCore is an educational digital-wallet, ledger and payment-processing platform
 - The staging and production jobs exercise dispatch/reconciliation/rollback simulation. A live production application, real payment provider settlement and independent release approval are not established by this evidence.
 - The 15-item checklist below is a foundation inventory, not a claim that every assessment subrequirement has been accepted.
 
+## Hosted portfolio demo and continuous deployment
+
+- **Live free-tier demo:** [https://fincore-portfolio-demo.onrender.com](https://fincore-portfolio-demo.onrender.com) (verified running on Render on 4 December 2026).
+- **Continuous integration:** [GitHub Actions](https://github.com/Naik1437/FinCore/actions) runs the repository's existing build, test and security checks.
+- **Continuous deployment configuration:** the connected Render service watches `master` and is configured for **After CI Checks Pass**. A subsequent GitHub-triggered deployment must be verified in Render's deployment history; the initial deployment was separately verified live.
+- This is a portfolio/demo environment with synthetic data, not a production or regulatory-certified release. The free service can sleep when idle; first requests may be slow. The production-like local/staging limitations documented below still apply.
+
 ## Architecture Overview
 
 ```
